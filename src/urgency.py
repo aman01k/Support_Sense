@@ -26,16 +26,40 @@ MEDIUM_KEYWORDS = [
     "damaged", "problem", "issue", "wrong", "missing", "lost", "delayed", "late",
     "not received", "never received", "never arrived", "hasn't arrived", "not arrived",
     "still waiting", "no response", "nobody has responded", "locked out",
+    # common typos of "can't" seen in real tickets
+    "cant", "cnat", "cannt",
 ]
+
+# Phase 2: negation handling. A keyword is ignored if one of these words
+# appears in the 3 words just before it: "I was NOT charged twice" -> not High.
+NEGATION_WORDS = {"not", "never", "no", "isn't", "wasn't", "weren't", "didn't",
+                  "don't", "doesn't", "haven't", "hasn't", "hadn't", "without"}
+NEGATION_WINDOW = 3
+
+# Phase 2: the customer says the problem is already solved -> Low, not Medium.
+RESOLVED_PHRASES = ["resolved", "fixed now", "is fixed", "been fixed", "sorted out",
+                    "working now", "works now", "solved"]
 
 # Very negative sentiment on its own also makes a ticket High priority.
 # (-0.6 flagged mild messages like "I chose a wrong address by mistake" as High.)
 VERY_NEGATIVE_SCORE = -0.7
 
 
+def _is_negated(text: str, start: int) -> bool:
+    """True if a negation word appears in the few words before position `start`."""
+    before = re.findall(r"[a-z']+", text[:start])[-NEGATION_WINDOW:]
+    return any(word in NEGATION_WORDS for word in before)
+
+
 def _find(text: str, phrases: list[str]) -> list[str]:
-    """Return the phrases that appear in text as whole words."""
-    return [p for p in phrases if re.search(r"\b" + re.escape(p) + r"\b", text)]
+    """Return the phrases that appear in text as whole words and are NOT negated."""
+    hits = []
+    for p in phrases:
+        for m in re.finditer(r"\b" + re.escape(p) + r"\b", text):
+            if not _is_negated(text, m.start()):
+                hits.append(p)
+                break
+    return hits
 
 
 def detect_urgency(text: str, sentiment_score: float = 0.0) -> dict:
@@ -51,6 +75,11 @@ def detect_urgency(text: str, sentiment_score: float = 0.0) -> dict:
     # Rule 2: very angry customer -> High
     if sentiment_score <= VERY_NEGATIVE_SCORE:
         return {"urgency": "High", "reason": f"very negative sentiment ({sentiment_score:.2f})"}
+
+    # Phase 2 rule: problem already resolved -> Low
+    resolved = _find(text, RESOLVED_PHRASES)
+    if resolved:
+        return {"urgency": "Low", "reason": f"resolved: {', '.join(resolved)}"}
 
     # Rule 3: something is broken -> Medium
     hits = _find(text, MEDIUM_KEYWORDS)

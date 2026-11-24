@@ -1,0 +1,352 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>SupportSense Phase 2</title><style>
+@font-face{font-family:Plex;src:url(ibm-plex-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(ibm-plex-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Plex;src:url(ibm-plex-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Plex;src:url(ibm-plex-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:PlexMono;src:url(ibm-plex-mono-latin-500-normal.woff2);font-weight:500}
+:root{--bg:#f6f7f3;--navy:#13203a;--blue:#2350c8;--orange:#b24e14;--peach:#fce9da;--peachb:#f3d3bd;--muted:#4c5566;--card:#fbfbf8;--line:#e2e4dc;--green:#23874f;--greenbg:#e1f2e7;--soft:#e8edf9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Plex;color:var(--navy)}
+.slide{width:1920px;height:1080px;background:var(--bg);padding:128px 128px 0;position:relative;overflow:hidden;page-break-after:always}
+.kick{font-family:PlexMono;font-weight:500;color:var(--blue);font-size:25px;letter-spacing:4px;text-transform:uppercase}
+h1{font-size:68px;font-weight:600;letter-spacing:-.5px;margin:14px 0 50px;line-height:1.1}
+.mono{font-family:PlexMono;font-weight:500;letter-spacing:3px;font-size:21px;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 38px}
+.card h3{font-size:32px;font-weight:600;margin:10px 0 12px}
+.card p{font-size:23px;color:var(--muted);line-height:1.45}
+.dark{background:var(--navy);color:#fff;border-radius:18px;padding:38px 40px}
+.dark .mono{color:#9aaedb}
+.peach{background:var(--peach);border:1px solid var(--peachb);border-radius:18px;padding:32px 40px}
+.peach .mono{color:var(--orange)}
+.foot{position:absolute;left:128px;right:128px;bottom:84px;font-size:24px;color:var(--muted);display:flex;gap:46px}
+.foot b{color:var(--navy);font-weight:600}
+.pill{display:inline-block;font-size:20px;font-weight:600;padding:5px 16px;border-radius:999px;white-space:nowrap}
+.p-done{background:var(--greenbg);color:var(--green)}
+.p-part{background:var(--peach);color:var(--orange)}
+.p-next{background:#e6e8ec;color:#5b6270}
+.p-high{background:#fde3df;color:#c9302c}.p-med{background:var(--soft);color:var(--blue)}.p-low{background:#e6e8ec;color:#4c5566}
+.p-new{background:var(--orange);color:#fff;font-size:16px;padding:3px 11px;letter-spacing:1px}
+.old{color:#8a8f99;text-decoration:line-through;text-decoration-thickness:2px}
+.rowlist .r{display:grid;grid-template-columns:60px 1fr auto;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 26px;margin-bottom:12px}
+.rowlist .n{font-size:30px;color:var(--blue);font-weight:500}
+.rowlist .t{font-size:25px;font-weight:600}
+.rowlist .e{font-size:21px;color:var(--muted);margin-top:4px}
+.bar{height:34px;border-radius:4px;display:inline-block;vertical-align:middle}
+.val{display:inline-block;font-weight:600;font-size:28px;margin-left:18px;vertical-align:middle}
+.b{background:var(--blue)}.o{background:var(--orange)}.g{background:#b9bec7}
+.btitle{font-size:26px;font-weight:600;margin:6px 0 4px}
+.legend{font-size:21px;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:3px;vertical-align:-2px;margin:0 8px 0 0}
+.brow{display:grid;grid-template-columns:200px 1fr;align-items:center;margin:14px 0;font-size:25px}
+table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:24px}
+table.t th{font-family:PlexMono;font-weight:500;font-size:19px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);text-align:left;padding:0 22px 14px}
+table.t td{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 22px;vertical-align:middle}
+table.t td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}
+table.t td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+table.t tr+tr td{border-top:none}
+table.t tr td{box-shadow:0 0 0 0}
+.spaced{border-spacing:0 10px !important}
+.q{font-style:normal}
+.stat .big{font-size:84px;font-weight:700;line-height:1;color:var(--blue)}
+.stat .lab{font-size:23px;color:var(--muted);margin-top:12px;line-height:1.35}
+.box{background:var(--card);border:1.5px solid #cdd3dd;border-radius:14px;padding:18px 22px;font-size:23px;font-weight:600;text-align:center;position:relative}
+.box small{display:block;font-size:18px;color:var(--muted);font-weight:400;margin-top:4px}
+.box.new{border-color:var(--orange);background:#fff7f1}
+.box .p-new{position:absolute;top:-14px;right:14px}
+.arrow{color:var(--blue);font-size:44px;text-align:center;line-height:1}
+.shot{border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 30px rgba(19,32,58,.08);background:#fff;display:block}
+</style></head><body>
+
+<!-- 1 Title -->
+<section class="slide" style="background:var(--navy);color:#fff;padding:128px">
+  <div class="kick" style="color:#9aaedb;font-size:22px">NLP Project · Final evaluation</div>
+  <div style="width:110px;height:6px;background:#6f8fe6;border-radius:3px;margin-top:190px"></div>
+  <div style="font-size:120px;font-weight:600;margin-top:26px;letter-spacing:-1px">SupportSense</div>
+  <div style="display:flex;align-items:center;gap:22px;margin-top:10px">
+    <span class="pill" style="background:var(--orange);color:#fff;font-size:30px;padding:8px 24px">Phase 2</span>
+    <span style="font-size:40px;color:#d9e0ef">From clean demo data to real tickets</span></div>
+  <div style="position:absolute;left:128px;right:128px;bottom:110px;border-top:1px solid #2c3a57;padding-top:40px;display:flex;align-items:flex-end;gap:90px">
+    <div><div style="font-size:30px;font-weight:600">Aman</div><div class="mono" style="color:#9aaedb;margin-top:6px">230065</div></div>
+    <div><div style="font-size:30px;font-weight:600">Shashwat</div><div class="mono" style="color:#9aaedb;margin-top:6px">230127</div></div>
+    <div style="margin-left:auto;font-size:24px;color:#d9e0ef">Natural Language Processing</div></div>
+</section>
+
+<!-- 2 Recap -->
+<section class="slide">
+  <div class="kick">00 · Recap</div>
+  <h1>Where Phase 1 ended</h1>
+  <div style="display:grid;grid-template-columns:470px 70px 1fr;align-items:center;gap:10px">
+    <div class="dark"><div class="mono">Customer message</div>
+      <div style="font-size:34px;line-height:1.35;margin-top:18px">“My account was hacked and someone changed my email”</div></div>
+    <div class="arrow">➜</div>
+    <div class="rowlist">
+      <div class="r" style="grid-template-columns:200px 1fr auto"><span class="mono" style="color:var(--muted);font-size:19px">Category</span><span class="t">TF-IDF + Logistic Regression</span><span class="pill p-med">Account · 90%</span></div>
+      <div class="r" style="grid-template-columns:200px 1fr auto"><span class="mono" style="color:var(--muted);font-size:19px">Sentiment</span><span class="t">VADER</span><span class="pill p-low">Negative · −0.40</span></div>
+      <div class="r" style="grid-template-columns:200px 1fr auto"><span class="mono" style="color:var(--muted);font-size:19px">Urgency</span><span class="t">Keyword rules + tone</span><span class="pill p-high">High · hacked</span></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px">
+    <div class="stat"><div class="big">99.6%</div><div class="lab">category accuracy on 4,756 Bitext messages</div></div>
+    <div class="stat"><div class="big">100%</div><div class="lab">urgency on 36 messages we wrote ourselves</div></div>
+    <div class="stat"><div class="big" style="color:var(--orange)">But…</div><div class="lab">all of it on clean, template-made data. Real tickets were untested.</div></div>
+  </div>
+</section>
+
+<!-- 3 Plan vs done -->
+<section class="slide">
+  <div class="kick">01 · The plan</div>
+  <h1>What we promised, and what we did</h1>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+    <div class="card"><div class="mono" style="color:var(--blue)">Data</div>
+      <div style="margin-top:20px;font-size:23px;line-height:1.4">
+        <div style="margin-bottom:22px"><span class="pill p-part">Partly</span><div style="margin-top:8px;font-weight:600">Real company tickets</div><div style="color:var(--muted);font-size:21px">No company data, so 3,000 real public tickets</div></div>
+        <div><span class="pill p-part">Partly</span><div style="margin-top:8px;font-weight:600">Agent-assigned priorities</div><div style="color:var(--muted);font-size:21px">Used the dataset’s priority labels instead</div></div></div></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">Models</div>
+      <div style="margin-top:20px;font-size:23px;line-height:1.4">
+        <div style="margin-bottom:16px"><span class="pill p-done">Done</span> <b style="font-weight:600;margin-left:8px">Urgency classifier</b></div>
+        <div style="margin-bottom:16px"><span class="pill p-done">Done</span> <b style="font-weight:600;margin-left:8px">Negation in the rules</b></div>
+        <div style="margin-bottom:16px"><span class="pill p-next">Next</span> <span style="margin-left:8px">DistilBERT</span></div>
+        <div><span class="pill p-next">Next</span> <span style="margin-left:8px">Several categories per ticket</span></div></div></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">System</div>
+      <div style="margin-top:20px;font-size:23px;line-height:1.4">
+        <div style="margin-bottom:16px"><span class="pill p-done">Done</span> <b style="font-weight:600;margin-left:8px">Database (SQLite)</b></div>
+        <div style="margin-bottom:16px"><span class="pill p-done">Done</span> <b style="font-weight:600;margin-left:8px">Route to the right team</b></div>
+        <div><span class="pill p-next">Next</span> <span style="margin-left:8px">Connect the email inbox</span></div></div></div>
+  </div>
+  <div class="foot"><span><b>4 done</b></span><span><b>2 partly</b>, without company data</span><span><b>3 next</b></span><span style="margin-left:auto">Plus one we added: <b>testing on real tickets</b></span></div>
+</section>
+
+<!-- 4 New pipeline -->
+<section class="slide">
+  <div class="kick">02 · The system now</div>
+  <h1>What changed in the pipeline</h1>
+  <div style="display:grid;grid-template-columns:300px 60px 400px 60px 330px 60px 280px;align-items:center;margin-top:30px">
+    <div class="dark" style="padding:30px"><div class="mono">Input</div><div style="font-size:28px;font-weight:600;margin-top:12px">Customer message</div><div style="font-size:20px;color:#c9d2e6;margin-top:6px">cleaned by clean_text()</div></div>
+    <div class="arrow">➜</div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="box">Category model<small>TF-IDF + Logistic Regression</small></div>
+      <div class="box">Sentiment<small>VADER</small></div>
+      <div class="box new"><span class="pill p-new">NEW</span>Urgency rules<small>+ negation, resolved, typos</small></div>
+    </div>
+    <div class="arrow">➜</div>
+    <div class="box new" style="padding:30px 22px"><span class="pill p-new">NEW</span>Routing<small style="font-size:20px;line-height:1.45;margin-top:10px">team · reply deadline · alert</small></div>
+    <div class="arrow">➜</div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="box new"><span class="pill p-new">NEW</span>SQLite database<small>replaces CSV</small></div>
+      <div class="box">Dashboard<small>+ team chart, team filter, alerts</small></div>
+    </div>
+  </div>
+  <div class="box new" style="margin-top:70px;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;padding:26px 32px">
+    <span class="pill p-new" style="right:auto;left:22px">NEW · OFFLINE</span>
+    <div><div style="font-size:27px">Trained urgency classifier <span style="font-weight:400;color:var(--muted)">· tested on real tickets, not yet in the app</span></div></div>
+    <div style="font-size:22px;color:var(--muted);font-weight:400">notebooks/08_urgency_classifier.py</div></div>
+  <div class="foot"><span>Same entry point as before: <b>analyze_ticket()</b> now also returns team, deadline and alert</span></div>
+</section>
+
+<!-- 5 Negation -->
+<section class="slide">
+  <div class="kick">03 · Smarter rules</div>
+  <h1>Negation: “not” now counts</h1>
+  <div style="display:grid;grid-template-columns:560px 1fr;gap:48px;align-items:start">
+    <div>
+      <div class="dark"><div class="mono">The rule</div>
+        <div style="font-size:32px;font-weight:600;line-height:1.35;margin-top:16px">Look at the 3 words before a keyword. If one is a negation, ignore the keyword.</div></div>
+      <div class="card" style="margin-top:22px"><div class="mono" style="color:var(--blue)">Negation words</div>
+        <div style="font-size:23px;margin-top:12px;line-height:1.5">not · never · no · didn’t · don’t · wasn’t · isn’t · haven’t · hasn’t · without …</div></div>
+    </div>
+    <table class="t spaced">
+      <tr><th>Message</th><th>Before</th><th>Now</th></tr>
+      <tr><td>“I was <b>not</b> charged twice, I just want to check my invoice”</td><td><span class="pill p-high">High</span></td><td><span class="pill p-low">Low</span></td></tr>
+      <tr><td>“I was charged twice”</td><td><span class="pill p-high">High</span></td><td><span class="pill p-high">High</span></td></tr>
+      <tr><td>“I don’t know why I was charged twice”<div style="font-size:19px;color:var(--muted);margin-top:4px">“don’t” is too far away, so still urgent</div></td><td><span class="pill p-high">High</span></td><td><span class="pill p-high">High</span></td></tr>
+      <tr><td>“My issue is <b>not</b> resolved yet”</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-med">Medium</span></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Code: <b>src/urgency.py</b> → <b>_is_negated()</b></span></div>
+</section>
+
+<!-- 6 Resolved, typos, no regressions -->
+<section class="slide">
+  <div class="kick">03 · Smarter rules</div>
+  <h1>Two more fixes, and nothing broke</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <div class="card"><div class="mono" style="color:var(--blue)">New rule · resolved</div><h3>Solved problems are Low</h3>
+      <p>“resolved”, “fixed now”, “working now” → Low, checked before the problem words</p></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">New keywords · typos</div><h3>Common typos of “can’t”</h3>
+      <p>“cant”, “cnat”, “cannt” now count as a problem word → Medium</p></div>
+  </div>
+  <table class="t spaced" style="margin-top:26px">
+    <tr><th>Edge case from Phase 1</th><th>Message</th><th>Before</th><th>Now</th></tr>
+    <tr><td><b style="font-weight:600">Negation</b></td><td>“I was not charged twice…”</td><td><span class="pill p-high">High</span></td><td><span class="pill p-low">Low</span> ✓</td></tr>
+    <tr><td><b style="font-weight:600">Resolved issue</b></td><td>“Thanks, my issue is resolved now”</td><td><span class="pill p-med">Medium</span></td><td><span class="pill p-low">Low</span> ✓</td></tr>
+    <tr><td><b style="font-weight:600">Typos</b></td><td>“i cnat acess my acount pls hlep”</td><td><span class="pill p-low">Low</span></td><td><span class="pill p-med">Medium</span> ✓</td></tr>
+  </table>
+  <div class="foot"><span><b>Still 100%</b> urgency on our 36 messages</span><span><b>0 crashes</b> in 18 edge cases</span><span>Still wrong: <b>sarcasm</b> (a VADER limit)</span></div>
+</section>
+
+<!-- 7 Database -->
+<section class="slide">
+  <div class="kick">04 · Database</div>
+  <h1>From a CSV file to SQLite</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr 560px;gap:28px;align-items:stretch">
+    <div class="card"><div class="mono" style="color:#8a8f99">Phase 1 · CSV</div>
+      <div style="font-size:24px;line-height:1.6;margin-top:16px;color:var(--muted)">• Plain text file<br>• Two agents saving at once can clash<br>• Every read loads the whole file</div></div>
+    <div class="card" style="border-color:var(--blue)"><div class="mono" style="color:var(--blue)">Phase 2 · SQLite</div>
+      <div style="font-size:24px;line-height:1.6;margin-top:16px">• Real SQL database in one file<br>• Safe when several agents save<br>• Built into Python, no server<br>• Old CSV tickets imported once</div></div>
+    <div class="dark" style="padding:32px 36px"><div class="mono">Table: tickets</div>
+      <div style="font-family:PlexMono;font-size:20px;line-height:1.65;margin-top:14px;color:#c9d2e6">ticket_id · created_at · text<br>category · confidence · needs_review<br>sentiment · sentiment_score<br>urgency · urgency_reason<br><span style="color:#ffb98a">team · sla_hours · alert · route_reason</span></div>
+      <div style="font-size:19px;color:#9aaedb;margin-top:14px">orange = new columns for routing</div></div>
+  </div>
+  <div class="peach" style="margin-top:34px"><div class="mono">Why not PostgreSQL?</div>
+    <div style="font-size:26px;margin-top:10px">SQLite is enough for one support team and needs no setup. The code uses plain SQL, so moving to PostgreSQL later is a small change.</div></div>
+  <div class="foot" style="bottom:60px"><span>Code: <b>src/storage.py</b></span></div>
+</section>
+
+<!-- 8 Routing rules -->
+<section class="slide">
+  <div class="kick">05 · Routing</div>
+  <h1>Every ticket gets a team and a deadline</h1>
+  <div style="display:grid;grid-template-columns:1fr 600px;gap:44px;align-items:start">
+    <div>
+      <div class="rowlist">
+        <div class="r"><span class="n">1</span><div><div class="t">Model unsure (below 50%)</div><div class="e">“I’ve been charged twice…” · 27% confident</div></div><span class="pill p-part">Triage desk</span></div>
+        <div class="r"><span class="n">2</span><div><div class="t">High urgency for a security reason</div><div class="e">“My account was hacked…”</div></div><span class="pill p-high">Security</span></div>
+        <div class="r"><span class="n">3</span><div><div class="t">Otherwise, the category decides</div><div class="e">“What payment methods do you accept?”</div></div><span class="pill p-med">Billing</span></div>
+      </div>
+      <div style="font-size:22px;color:var(--muted);margin-top:10px">The first rule that matches wins, and the route always has a reason.</div>
+    </div>
+    <div>
+      <table class="t" style="font-size:22px;border-spacing:0 8px">
+        <tr><th>Team</th><th>Categories</th></tr>
+        <tr><td><b style="font-weight:600">Billing</b></td><td>Payment, Invoice, Refund, Cancel, Subscription</td></tr>
+        <tr><td><b style="font-weight:600">Orders &amp; Delivery</b></td><td>Order, Delivery, Shipping</td></tr>
+        <tr><td><b style="font-weight:600">Accounts</b></td><td>Account</td></tr>
+        <tr><td><b style="font-weight:600">Customer Care</b></td><td>Contact, Feedback</td></tr>
+      </table>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px">
+        <div class="card" style="padding:18px;text-align:center"><span class="pill p-high">High</span><div style="font-size:30px;font-weight:600;margin-top:8px">1 h</div><div style="font-size:18px;color:var(--muted)">+ alert</div></div>
+        <div class="card" style="padding:18px;text-align:center"><span class="pill p-med">Medium</span><div style="font-size:30px;font-weight:600;margin-top:8px">8 h</div></div>
+        <div class="card" style="padding:18px;text-align:center"><span class="pill p-low">Low</span><div style="font-size:30px;font-weight:600;margin-top:8px">24 h</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Code: <b>src/routing.py</b> → <b>route_ticket()</b></span></div>
+</section>
+
+<!-- 9 Dashboard -->
+<section class="slide" style="padding-top:110px">
+  <div class="kick">05 · Routing</div>
+  <h1 style="margin-bottom:36px">What the support team sees now</h1>
+  <div style="display:grid;grid-template-columns:900px 1fr;gap:36px;align-items:start">
+    <img class="shot" src="shot_dash.png" style="width:900px">
+    <img class="shot" src="shot_result_crop.png" style="width:728px;object-fit:cover">
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:44px;margin-top:40px;font-size:24px">
+    <div><span class="pill p-new">NEW</span>&nbsp; Team, deadline and alert per ticket</div>
+    <div><span class="pill p-new">NEW</span>&nbsp; Tickets by team chart</div>
+    <div><span class="pill p-new">NEW</span>&nbsp; Open alerts count</div>
+    <div><span class="pill p-new">NEW</span>&nbsp; Team filter in the table</div>
+  </div>
+</section>
+
+<!-- 10 Real tickets -->
+<section class="slide">
+  <div class="kick">06 · Real tickets</div>
+  <h1>How it does on real tickets</h1>
+  <div style="display:grid;grid-template-columns:520px 1fr;gap:56px;align-items:start">
+    <div class="dark"><div class="mono">No company data, so we used</div>
+      <div style="font-size:72px;font-weight:700;margin:16px 0 10px">3,000</div>
+      <div style="font-size:30px;font-weight:600;line-height:1.3">real English support emails</div>
+      <div style="font-size:22px;color:#c9d2e6;margin-top:16px;line-height:1.45">Tobi-Bueck dataset · about 60 words each (Bitext: 9) · labelled with priority and team</div></div>
+    <div>
+      <div class="legend"><i class="b"></i>Bitext test set &nbsp;&nbsp;&nbsp; <i class="o"></i>Real tickets</div>
+      <div class="btitle">Average category confidence</div>
+      <div class="brow"><span>Bitext</span><span><span class="bar b" style="width:546px"></span><span class="val" style="color:var(--blue)">91%</span></span></div>
+      <div class="brow" style="margin-bottom:26px"><span>Real</span><span><span class="bar o" style="width:240px"></span><span class="val" style="color:var(--orange)">40%</span></span></div>
+      <div class="btitle">Sent for manual review</div>
+      <div class="brow"><span>Bitext</span><span><span class="bar b" style="width:10px"></span><span class="val" style="color:var(--blue)">1.6%</span></span></div>
+      <div class="brow"><span>Real</span><span><span class="bar o" style="width:468px"></span><span class="val" style="color:var(--orange)">78%</span></span></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:60px">
+    <div class="card" style="padding:26px 34px"><div class="mono" style="color:var(--blue)">Real “Billing and Payments” tickets</div>
+      <div style="font-size:24px;margin-top:10px"><b>16%</b> sent to Billing · <b>69%</b> to Triage desk · <b>16%</b> wrong team</div></div>
+    <div class="peach" style="padding:26px 34px"><div class="mono">What this shows</div>
+      <div style="font-size:24px;margin-top:10px">Big drop, as expected. But the <b>safety check works</b>: unsure tickets go to a human.</div></div>
+  </div>
+</section>
+
+<!-- 11 Urgency model -->
+<section class="slide">
+  <div class="kick">07 · Urgency model</div>
+  <h1>A trained urgency model beats our rules</h1>
+  <div style="display:grid;grid-template-columns:1fr 600px;gap:64px;align-items:start">
+    <div>
+      <div class="legend">Same 4,750 real test tickets &nbsp;&nbsp; <i class="b"></i>Accuracy &nbsp;&nbsp; <i class="o"></i>Urgent tickets caught (High recall)</div>
+      <div class="btitle" style="margin-top:22px">Always guess “Medium”</div>
+      <div style="margin:8px 0"><span class="bar g" style="width:369px"></span><span class="val">41%</span></div>
+      <div style="margin:8px 0 26px"><span class="bar o" style="width:4px"></span><span class="val" style="color:var(--orange)">0%</span></div>
+      <div class="btitle">Our rules (Phase 1)</div>
+      <div style="margin:8px 0"><span class="bar b" style="width:306px;opacity:.55"></span><span class="val">34%</span></div>
+      <div style="margin:8px 0 26px"><span class="bar o" style="width:234px;opacity:.55"></span><span class="val" style="color:var(--orange)">26%</span></div>
+      <div class="btitle">Trained model (Phase 2)</div>
+      <div style="margin:8px 0"><span class="bar b" style="width:567px"></span><span class="val" style="color:var(--blue)">63%</span></div>
+      <div style="margin:8px 0"><span class="bar o" style="width:594px"></span><span class="val" style="color:var(--orange)">66%</span></div>
+    </div>
+    <div>
+      <div class="dark"><div class="mono">How</div>
+        <div style="font-size:28px;font-weight:600;margin:14px 0 10px;line-height:1.35">Same recipe as our category model</div>
+        <div style="font-size:22px;color:#c9d2e6;line-height:1.5">TF-IDF + Logistic Regression · 19,000 real tickets · stratified 80/20 split, seed 42 · duplicates removed. Priority labels stand in for agent priorities.</div></div>
+      <div class="card" style="margin-top:22px"><div class="mono" style="color:var(--blue)">Strongest “High” words</div>
+        <div style="font-size:27px;margin-top:12px">critical · urgent · severe · crash</div>
+        <p style="margin-top:12px;font-size:21px">Labels are noisy (a data breach marked “medium”), so 63% is a fair result here</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Not in the app yet: trained on a different company’s tickets than the category model</span></div>
+</section>
+
+<!-- 12 Demo -->
+<section class="slide">
+  <div class="kick">08 · Live demo</div>
+  <h1>Let’s see Phase 2 running</h1>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+    <div class="card"><div class="mono" style="color:var(--blue)">01</div><h3 style="font-size:28px">Hacked account</h3><p>→ Security team, 1 hour, red alert</p></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">02</div><h3 style="font-size:28px">“I was not charged twice…”</h3><p>→ Low, Billing team<br>(was High)</p></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">03</div><h3 style="font-size:28px">Double charge</h3><p>→ model unsure, so Triage desk, with alert</p></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">04</div><h3 style="font-size:28px">The dashboard</h3><p>→ tickets by team, open alerts, team filter</p></div>
+  </div>
+  <div class="dark" style="margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center">
+    <div class="mono">05 · Terminal</div>
+    <div style="font-family:PlexMono;font-size:24px;color:#c9d2e6;line-height:1.7">python notebooks/07_real_data_check.py &nbsp;<span style="color:#9aaedb"># 3 s</span><br>python notebooks/08_urgency_classifier.py <span style="color:#9aaedb"># 10 s</span></div>
+  </div>
+  <div class="foot"><span><b>streamlit run streamlit_app.py</b> · runs fully offline</span></div>
+</section>
+
+<!-- 13 What's left -->
+<section class="slide">
+  <div class="kick">09 · What’s left</div>
+  <h1>What it still can’t do</h1>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+    <div class="card"><div class="mono" style="color:var(--orange)">01 · Biggest</div><h3 style="font-size:28px">No company data</h3><p>Category model still trained on Bitext; 40% confidence on real tickets</p></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">02</div><h3 style="font-size:28px">Urgency model offline</h3><p>Needs priorities from the same company as the categories</p></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">03</div><h3 style="font-size:28px">Sarcasm</h3><p>“Great, another late delivery” → Positive</p></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">04</div><h3 style="font-size:28px">One category per ticket</h3><p>Refund + new address → only Shipping</p></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">05</div><h3 style="font-size:28px">English only</h3><p>Spanish text → low confidence, flagged</p></div>
+    <div class="card"><div class="mono" style="color:var(--blue)">06</div><h3 style="font-size:28px">No email inbox yet</h3><p>Tickets are pasted into the dashboard</p></div>
+  </div>
+  <div class="foot"><span><b>Next:</b> retrain on real data · DistilBERT if TF-IDF stays weak · several categories per ticket · email inbox</span></div>
+</section>
+
+<!-- 14 Conclusion -->
+<section class="slide" style="background:var(--blue);color:#fff">
+  <div class="kick" style="color:#cdd9ff">Conclusion</div>
+  <div style="font-size:60px;font-weight:600;line-height:1.2;margin-top:24px;max-width:1550px">Phase 2 turned our demo into a system that routes tickets, and showed honestly how it does on real data.</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px">
+    <div style="background:#fff;color:var(--navy);border-radius:18px;padding:32px 36px"><div style="font-size:64px;font-weight:700;color:var(--blue)">4 of 9</div><div style="font-size:23px;color:var(--muted);margin-top:8px">planned next steps done, 2 more partly</div></div>
+    <div style="background:#fff;color:var(--navy);border-radius:18px;padding:32px 36px"><div style="font-size:64px;font-weight:700;color:var(--blue)">34% → 63%</div><div style="font-size:23px;color:var(--muted);margin-top:8px">urgency accuracy on real tickets, rules vs trained model</div></div>
+    <div style="background:#fff;color:var(--navy);border-radius:18px;padding:32px 36px"><div style="font-size:64px;font-weight:700;color:var(--blue)">0</div><div style="font-size:23px;color:var(--muted);margin-top:8px">crashes, and all Phase 1 tests still pass</div></div>
+  </div>
+  <div style="position:absolute;left:128px;bottom:96px;font-size:44px;font-weight:600">Thank you · Questions?</div>
+  <div style="position:absolute;right:128px;bottom:100px;font-size:24px;color:#cdd9ff">Aman 230065 · Shashwat 230127</div>
+</section>
+</body></html>

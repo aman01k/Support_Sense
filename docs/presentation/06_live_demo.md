@@ -15,7 +15,7 @@ Every result below was checked by running the app. If you get a different number
    .venv/bin/streamlit run streamlit_app.py
    ```
 2. The dashboard opens at **http://localhost:8501**. Keep that tab ready next to the slides.
-3. In the sidebar, click **Clear all tickets**, then **Add 20 sample tickets** once, so the dashboard isn't empty.
+3. Open the **Demo data** menu (top right), click **Clear all tickets**, then **Add 20 sample tickets** once, so the dashboard isn't empty.
 4. Zoom the browser to about **125%** (Cmd +) so the examiner can read it.
 5. Close other tabs and silence notifications.
 6. **Backup:** take 3 screenshots now (an analysed ticket, the dashboard, the filtered table) in case the laptop or app fails. The app runs fully offline; no internet is needed.
@@ -107,4 +107,4 @@ If a result looks wrong, say what it shows: *"The confidence is low, so it's fla
 | `streamlit: command not found` / `no such file` | You're in the wrong folder: `cd` into `SupportSense` first. |
 | Port already in use | Add `--server.port 8502` to the command and open localhost:8502. |
 | App crashes or laptop dies | Switch to the backup screenshots and narrate the same steps. |
-| Table empty | Click **Add 20 sample tickets** in the sidebar. |
+| Table empty | Click **Add 20 sample tickets** in the **Demo data** menu (top right). |

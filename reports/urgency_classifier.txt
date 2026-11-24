@@ -1,0 +1,26 @@
+English tickets: 28,261 -> 23,747 after removing empty/duplicate texts
+Label share (%): {'Medium': 41.1, 'High': 38.5, 'Low': 20.4}
+Train 18,997 / Test 4,750 (stratified, seed 42)
+
+RESULTS on the same test tickets
+   Always 'Medium'        accuracy 41%   High recall 0%
+   Our rules (Phase 1)    accuracy 34%   High recall 26%
+   Trained model (Phase 2) accuracy 63%   High recall 66%
+
+Trained model, per class:
+              precision    recall  f1-score   support
+
+        High       0.67      0.66      0.67      1830
+         Low       0.52      0.60      0.55       969
+      Medium       0.65      0.61      0.63      1951
+
+    accuracy                           0.63      4750
+   macro avg       0.61      0.62      0.62      4750
+weighted avg       0.63      0.63      0.63      4750
+
+Strongest words per urgency level:
+   High    critical, technical, urgent, system, severe, crashes, crash, leading to
+   Low     sporadic, with the, intermittent, that the, the healthcare, an update, campaign performance, cache and
+   Medium  connections and, enhancing security, the payment, and improve, optimization tools, sporadic outages, the antivirus, support am
+
+Note: these labels are noisy (e.g. a data breach labelled 'medium'), so no model can score very high. With real agent priorities this should improve.

@@ -273,14 +273,28 @@ The Streamlit dashboard provides:
 2. **One category per ticket:** *"I need a refund and also want to change my shipping address"* gets only SHIPPING.
 3. **Small, self-written sentiment/urgency test set:** 36 messages, written alongside the rules, so the reported scores are optimistic.
 4. **Keyword rules are literal:**
-   - Negation is missed: *"I was **not** charged twice"* → High.
-   - Context is missed: *"my issue is resolved"* → Medium.
-   - Typos are missed: "cnat" is not matched as "can't".
+   - Negation was missed (*"I was **not** charged twice"* → High); fixed in Phase 2.
+   - Context was missed (*"my issue is resolved"* → Medium); fixed in Phase 2.
+   - Common typos ("cnat") were missed; the most common ones are now matched (Phase 2).
 5. **VADER limitations:** it misses sarcasm (*"Great, another late delivery"* → Positive) and support jargon ("overcharged", "chargeback").
 6. **English only.**
-7. **CSV storage** is not suitable for many simultaneous users.
+7. **CSV storage** was not suitable for many simultaneous users; replaced by SQLite in Phase 2.
 
-## 11. Future Work
+## 11. Phase 2 Progress
+We started the next phase without company data:
+
+| Step | What we did | Result |
+|---|---|---|
+| Negation handling | A keyword is ignored if "not", "never", "no", "didn't"… appears in the 3 words before it | "I was not charged twice" → Low (was High) |
+| Resolved and typo rules | "resolved", "fixed now" → Low; "cant", "cnat" count as "can't" | 3 known edge-case failures fixed; still 100% on the 36 messages |
+| SQLite database | `src/storage.py` now uses `data/tickets.db`; old CSV tickets are imported once | Safe for several users at once |
+| Team routing | `src/routing.py`: unsure → Triage desk; High + security → Security; otherwise by category. Reply deadline High 1 h, Medium 8 h, Low 24 h; alert for High | Shown in the dashboard (team chart, team filter, alerts KPI) |
+| Real-data check | 3,000 real English tickets from Tobi-Bueck (`notebooks/07_real_data_check.py`) | Category confidence 91% → 40%; 78% flagged for review (Bitext 1.6%); urgency rules 34% vs priority labels |
+| Trained urgency classifier | TF-IDF + Logistic Regression on 19,000 real tickets' priority labels (`notebooks/08_urgency_classifier.py`) | 63% accuracy and 66% High recall, vs 34% / 26% for the rules and 41% for always guessing Medium |
+
+The trained urgency model is saved (`models/urgency_model.joblib`) but not used in the app yet, because it was trained on a different company's tickets than the category model.
+
+## 12. Future Work
 - Train and test on **real** labelled tickets from a company.
 - Train a supervised **urgency classifier** from agent-assigned priorities collected over time.
 - Fine-tune a **transformer** (e.g. DistilBERT) if real data is noisier and TF-IDF performance drops.
@@ -288,7 +302,7 @@ The Streamlit dashboard provides:
 - Add negation handling to the urgency rules.
 - Replace CSV with **SQLite/PostgreSQL**. Add automatic team assignment and email integration.
 
-## 12. Conclusion
+## 13. Conclusion
 SupportSense shows that a simple, explainable NLP pipeline can automate the first triage of customer support tickets. TF-IDF with Logistic Regression achieves 99.6% accuracy on category prediction, and the confidence check flags messages the model is unsure about. Pre-trained sentiment analysis and transparent urgency rules add the information support teams need to prioritise. The dashboard ensures urgent issues such as fraud and double charges are seen first. The main limitation is the synthetic training data. The modular design allows each component to be replaced with a stronger model when real labelled tickets become available.
 
 ---

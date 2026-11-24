@@ -27,7 +27,8 @@ Opens at http://localhost:8501
    - Ticket table sorted **High urgency first, then newest**, with coloured badges
    - Filters: urgency, sentiment, category, text search, "needs review only"
    - Download the filtered table as CSV
-4. **Sidebar:** *Add 20 sample tickets* (for the demo) and *Clear all tickets*.
+4. **Demo data menu** (top right of each page): *Add 20 sample tickets* (for the demo) and *Clear all tickets*.
+5. **Pages** (top navigation): *Analyze*, *Dashboard*, *Tickets* (select a row to see its full analysis) and *How it works*.
 
 ## Input handling
 - Empty or one-word messages show a warning instead of crashing (`MIN_WORDS = 2` in `analyzer.py`).

@@ -7,9 +7,9 @@ Not English,Quiero un reembolso de mi pedido,ACCOUNT,0.216,True,Neutral,Low,gene
 Greeting only,hello there,REFUND,0.321,True,Neutral,Low,general request
 HTML/code,<script>alert(1)</script> where is my invoice,INVOICE,0.9,False,Neutral,Low,general request
 Very long,My order is late. My order is late. My order is late. M,ORDER,0.57,False,Neutral,Medium,problem: late
-Typos,i cnat acess my acount pls hlep,ACCOUNT,0.645,False,Neutral,Low,general request
-Negation,"I was not charged twice, I just want to check my invoic",INVOICE,0.921,False,Neutral,High,money: charged twice
-Resolved issue,"Thanks, my issue is resolved now",ACCOUNT,0.514,False,Positive,Medium,problem: issue
+Typos,i cnat acess my acount pls hlep,ACCOUNT,0.645,False,Neutral,Medium,problem: cnat
+Negation,"I was not charged twice, I just want to check my invoic",INVOICE,0.921,False,Neutral,Low,general request
+Resolved issue,"Thanks, my issue is resolved now",ACCOUNT,0.514,False,Positive,Low,resolved: resolved
 Sarcasm,"Great, another late delivery. Just perfect.",SHIPPING,0.677,False,Positive,Medium,problem: late
 Calm but serious,Someone else is using my account without my permission,ACCOUNT,0.975,False,Neutral,High,security: without my permissio
 Mixed topics,I need a refund and also want to change my shipping add,SHIPPING,0.986,False,Neutral,Low,general request
